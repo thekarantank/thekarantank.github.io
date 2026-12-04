@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="How Karan Tank tested retrieval and citations in a local AI assistant.">
+<title>LocalSecAI | Karan Tank</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/field-notes.css">
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="shell nav"><a class="brand" href="../../">KARAN TANK<span>.</span></a><nav aria-label="Primary"><a href="../../#work">Selected work</a></nav></div></header>
+<main id="main">
+<section class="article-hero"><div class="shell">
+<p class="mono eyebrow">LocalSecAI / Field note</p>
+<h1>A correct answer still needs <em>evidence.</em></h1>
+<p class="lede">How I tested what a local assistant retrieves, what it cites, and when it should stop guessing.</p>
+</div></section>
+<section class="paper article-body">
+<article class="shell prose">
+<p>I started building LocalSecAI on my M2 MacBook to learn how a local AI assistant works beyond the chat window. The first version had a simple job: search a small set of security notes, answer from what it found, and point me to the source.</p>
+<h2>Where it broke</h2>
+<p>One test asked for the severity levels in a sample incident policy. The search step found the right document and ranked it first. Then the reranker, which was supposed to improve the results, threw it out. Once I got the right document back into the answer, I hit a separate problem: the model could give a correct answer without citing its source.</p>
+<p>In a security investigation, I need to show what I’m basing a finding on. I wanted the same from the assistant.</p>
+<h2>What I changed</h2>
+<p>I tested search and answer generation separately. For search, I added a fallback for cases where both search methods ranked the same document first, but the reranker rejected it. For answers, I used structured output so the app could check that references pointed to passages it had retrieved. A valid reference alone doesn’t prove the passage supports the answer, so I evaluated answer accuracy separately.</p>
+<p>I also tested questions the notes couldn’t answer. The assistant had to say it didn’t have enough evidence.</p>
+<aside class="result"><strong>7 of 7 questions passed</strong><br>Initial regression benchmark, not a measure of performance across all security topics.</aside>
+<h2>What I’d test next</h2>
+<p>I want to see whether the results hold once the collection includes more documents that overlap or disagree.</p>
+<a class="button" href="../../#work">Back to selected work</a>
+</article></section></main>
+<footer><div class="shell"><p class="mono">Karan Tank / Security field notes</p></div></footer>
+</body></html>
