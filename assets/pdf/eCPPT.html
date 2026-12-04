@@ -4,12 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>eCPPTv3 Certification — The Good, the Bad, and Lessons Learned</title>
-  <style>
-    :root{--bg:#071513;--card:#0b201d;--muted:#9eafad;--accent:#c7ff5e;--mono:#edf5f3}
-    body{margin:0;font-family:Manrope,Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial;line-height:1.7;color:var(--mono);background:radial-gradient(circle at 80% 10%,rgba(137,255,102,.13),transparent 24rem),var(--bg);}
-    .wrap{max-width:960px;margin:40px auto;padding:28px;background:rgba(11,32,29,.9);border:1px solid #24423d;border-radius:0;box-shadow:0 8px 30px rgba(2,6,23,.45);}
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Manrope:wght@400;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="../css/field-notes-theme.css">
+<style>
+    :root{--bg:var(--dark);--card:var(--panel);--mono:var(--ink)}
+    body{margin:0;font-family:Manrope,Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial;line-height:1.7;color:var(--mono);background:radial-gradient(circle at 80% 10%,rgba(165,180,252,.13),transparent 24rem),var(--bg);}
+    .wrap{max-width:960px;margin:40px auto;padding:28px;background:rgba(27,30,46,.9);border:1px solid var(--line);border-radius:0;box-shadow:0 8px 30px rgba(2,6,23,.45);}
     header{display:flex;align-items:center;gap:16px}
-    .logo{width:64px;height:64px;border-radius:0;background:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:800;color:#102008;}
+    .back{margin:0 0 20px}
+    .back a{color:var(--accent);text-underline-offset:.25em}
+    .logo{width:64px;height:64px;border-radius:0;background:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--dark);}
     h1{margin:0;font-size:25px;letter-spacing:-.04em;color:#fff}
     p.lead{color:var(--muted);margin:8px 0 18px}
     section{margin:20px 0}
@@ -17,13 +21,16 @@
     ul,ol{padding-left:18px}
     .muted{color:var(--muted);font-size:13px}
     footer{border-top:1px solid rgba(255,255,255,0.02);margin-top:28px;padding-top:12px;color:var(--muted);font-size:13px}
-    .card{background:rgba(7,21,19,.65);padding:20px;border-radius:0;border:1px solid #24423d}
-    pre{background:#06100f;padding:12px;border-radius:0;overflow:auto;color:#d8e8e3}
+    .card{background:rgba(18,20,32,.65);padding:20px;border-radius:0;border:1px solid var(--line)}
+    pre{background:#101322;padding:12px;border-radius:0;overflow:auto;color:var(--ink)}
     @media (max-width:880px){.wrap{margin:20px}}
-  </style>
+
+:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+</style>
 </head>
 <body>
   <div class="wrap">
+    <p class="back"><a href="../../index.html#work">← Back to Selected Work</a></p>
     <header>
       <div class="logo">KT</div>
       <div>

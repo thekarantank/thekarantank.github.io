@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="portfolio-home">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Karan Tank — Senior Security Engineer. A visual portfolio of security work, learning, and field notes.">
+<meta name="description" content="Karan Tank, Senior Cyber Offensive Security Specialist at Sobeys. A visual portfolio of security work, learning, and field notes.">
 <title>Karan Tank | Security Field Notes</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,7 +13,7 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header><div class="shell nav">
+<header class="home-header"><div class="shell nav">
   <a class="brand" href="#top">KARAN TANK<span>.</span></a>
   <nav aria-label="Primary"><a href="#work">Work</a><a href="#story">About</a><a href="#journey">Journey</a><a href="#credentials">Credentials</a><a href="#contact">Contact</a></nav>
 </div></header>
@@ -21,10 +21,10 @@
 <section class="hero" id="top">
 <div class="shell hero-grid">
   <div class="hero-copy">
-    <p class="mono eyebrow">Karan Tank / Senior Security Engineer</p>
+    <p class="mono eyebrow">Karan Tank / Senior Cyber Offensive Security Specialist</p>
     <h1>I <em>break</em> things<br class="hero-break"> for a living.</h1>
     <p class="hero-subtitle">Then I make them harder to break.</p>
-    <p class="lede">I came up through incident response. Today I test how systems fail and turn what I find into defenses people can use.</p>
+    <p class="lede">I started by investigating SOC alerts. Today I analyze web traffic and work on controls for malicious requests, abusive bots, and DDoS attacks.</p>
     <div class="button-row"><a class="button" href="#work">See selected work</a><a class="button alt" href="#contact">Get in touch</a></div>
   </div>
   <figure class="hero-plate">
@@ -35,19 +35,19 @@
 </section>
 <section class="paper work" id="work">
 <div class="shell">
-  <div class="section-head"><div><p class="mono eyebrow">Selected field notes</p><h2>The work behind the headline.</h2></div><p>What I tested, what broke, and what I changed.</p></div>
+  <div class="section-head"><div><p class="mono eyebrow">Selected field notes</p><h2>Selected work</h2></div><p>What I tested, what broke, and what I changed.</p></div>
   <article class="feature">
     <div class="feature-copy">
       <p class="mono accent">Featured project / Local AI</p>
       <h3>LocalSecAI</h3>
       <p>I built a local assistant to answer from security notes. One test exposed two different problems: it could throw away the right source, then give a plausible answer without a citation.</p>
-      <a class="button" href="projects/localsecai/">Read the case study</a>
+      <a class="button" href="projects/localsecai/index.html">Read the case study</a>
     </div>
     <figure class="evidence">
       <figcaption class="mono">Citation test / Illustrated</figcaption>
       <div class="evidence-row"><span class="evidence-label">Before</span><div><strong>Correct source dropped</strong><small>Search found it. The reranker rejected it.</small></div></div>
       <div class="evidence-row"><span class="evidence-label">After</span><div><strong>Answer includes a source</strong><small>The pipeline keeps the evidence and checks the reference.</small></div></div>
-      <p>7 of 7 questions passed in the initial benchmark.</p>
+      <p>Follow-up test: 8 supported answers cited the right source, and the assistant declined all 9 questions without supporting evidence.</p>
     </figure>
   </article>
   <div class="case-grid">
@@ -57,7 +57,7 @@
     </article>
     <article class="case">
       <div class="case-art lab-art" aria-hidden="true"><span>52 <small>lab notes</small></span></div>
-      <div class="case-copy"><p class="mono eyebrow">Authorized lab archive</p><h3><a href="assets/Proving%20Grounds/index.html">Proving Grounds</a></h3><p>I grouped the labs by security problem so the archive shows patterns, not just a list of machines.</p></div>
+      <div class="case-copy"><p class="mono eyebrow">Authorized lab archive</p><h3><a href="assets/Proving%20Grounds/index.html">Proving Grounds</a></h3><p>Browse by security problem or <a href="assets/Proving%20Grounds/index.html#start-here">start with three curated labs</a> and their defensive takeaways.</p></div>
     </article>
   </div>
 </div>
@@ -77,8 +77,9 @@
 <b>Detect it.<br>Understand it.<br>Break it safely.<br>Defend it better.</b>
 </aside>
 <div class="story-copy">
-<p>I’m Karan, a Senior Security Engineer at Thales’ Advanced Security Response Team. I have worked across SOC operations, application defense, threat detection, and offensive testing.</p>
-<p>Outside work, I’m happiest when I am building a lab, following a strange attack path, or writing down the one detail that turned a dead end into a useful finding.</p>
+<p>At SecureOps, I investigated alerts and hunted for threats. At Imperva and on Thales’ Advanced Security Response Team, I moved closer to the controls themselves. When I review a WAF rule, I want to know which requests it stops and who might get blocked by mistake.</p>
+<p>I now work at Sobeys as a Senior Cyber Offensive Security Specialist.</p>
+<p>Outside work, I build labs and write down the moments that changed my mind. My eCPPT retrospective is about one of those moments. I knew how to keep testing, but I had to learn when to change course.</p>
 </div>
 </div>
 </div>
@@ -127,9 +128,14 @@
 </div>
 <div class="journey">
 <article class="stop">
-<time>2024–now</time>
+<p class="mono journey-date"><time datetime="2026">2026</time>–present</p>
+<h3>Sobeys</h3>
+<p>Senior Cyber Offensive Security Specialist</p>
+</article>
+<article class="stop">
+<p class="mono journey-date"><time datetime="2024">2024</time>–<time datetime="2026-10">Oct 2026</time></p>
 <h3>Thales ASRT</h3>
-<p>Security Engineer → Senior</p>
+<p>Security Engineer → Senior Security Engineer</p>
 </article>
 <article class="stop">
 <time>2024</time>
@@ -184,7 +190,6 @@
 <p class="mono eyebrow">Now playing</p>
 <h2>What has my attention right now.</h2>
 </div>
-<p>A portfolio should feel alive, not frozen at the date it was published.</p>
 </div>
 <div class="now">
 <article class="now-card">
@@ -192,7 +197,7 @@
 </i>
 <span class="mono">Learning</span>
 <h3>Advanced offensive tradecraft</h3>
-<p>Hands-on paths, not passive courses.</p>
+<p>I use controlled labs to practice documenting the evidence behind each finding.</p>
 </article>
 <article class="now-card">
 <i>
@@ -228,23 +233,28 @@
 <p class="mono eyebrow">Offensive</p>
 <h3>Find &amp; validate</h3>
 <div class="tools">
-<span class="tool"><img class="tool-logo" src="https://cdn.simpleicons.org/kalilinux/c7ff5e" alt="">Kali</span>
-<span class="tool"><img class="tool-logo" src="https://cdn.simpleicons.org/portswigger/c7ff5e" alt="">Burp Suite</span>
+<span class="tool"><img class="tool-logo" src="https://cdn.simpleicons.org/kalilinux/a5b4fc" alt="">Kali</span>
+<span class="tool"><img class="tool-logo" src="https://cdn.simpleicons.org/portswigger/a5b4fc" alt="">Burp Suite</span>
 <span class="tool"><i class="tool-logo mark">NM</i>Nmap</span>
 <span class="tool"><i class="tool-logo mark">TN</i>Nessus</span>
-<span class="tool"><img class="tool-logo" src="https://cdn.simpleicons.org/metasploit/c7ff5e" alt="">Metasploit</span>
-<span class="tool"><img class="tool-logo" src="https://cdn.simpleicons.org/owasp/c7ff5e" alt="">OWASP ZAP</span>
+<span class="tool"><img class="tool-logo" src="https://cdn.simpleicons.org/metasploit/a5b4fc" alt="">Metasploit</span>
+<span class="tool"><img class="tool-logo" src="https://cdn.simpleicons.org/owasp/a5b4fc" alt="">OWASP ZAP</span>
+<span class="tool">Hydra</span>
+<span class="tool">John the Ripper</span>
+<span class="tool">Impacket</span>
+<span class="tool">BloodHound</span>
+<span class="tool">CrackMapExec</span>
 </div>
 </article>
 <article class="tool-group">
 <p class="mono eyebrow">Operations</p>
 <h3>Detect &amp; respond</h3>
 <div class="tools">
-<span class="tool"><img class="tool-logo" src="https://cdn.simpleicons.org/splunk/c7ff5e" alt="">Splunk</span>
+<span class="tool"><img class="tool-logo" src="https://cdn.simpleicons.org/splunk/a5b4fc" alt="">Splunk</span>
 <span class="tool"><i class="tool-logo mark">CS</i>CrowdStrike</span>
 <span class="tool"><i class="tool-logo mark">CB</i>Carbon Black</span>
 <span class="tool">Defender</span>
-<span class="tool"><img class="tool-logo" src="https://cdn.simpleicons.org/wireshark/c7ff5e" alt="">Wireshark</span>
+<span class="tool"><img class="tool-logo" src="https://cdn.simpleicons.org/wireshark/a5b4fc" alt="">Wireshark</span>
 </div>
 </article>
 <article class="tool-group">
@@ -261,12 +271,12 @@
 <p class="mono eyebrow">Automation</p>
 <h3>Build &amp; repeat</h3>
 <div class="tools">
-<span class="tool"><img class="tool-logo" src="https://cdn.simpleicons.org/python/c7ff5e" alt="">Python</span>
-<span class="tool"><img class="tool-logo" src="https://cdn.simpleicons.org/gnubash/c7ff5e" alt="">Bash</span>
+<span class="tool"><img class="tool-logo" src="https://cdn.simpleicons.org/python/a5b4fc" alt="">Python</span>
+<span class="tool"><img class="tool-logo" src="https://cdn.simpleicons.org/gnubash/a5b4fc" alt="">Bash</span>
 <span class="tool"><i class="tool-logo mark blue">PS</i>PowerShell</span>
-<span class="tool"><img class="tool-logo" src="https://cdn.simpleicons.org/github/c7ff5e" alt="">GitHub</span>
-<span class="tool"><img class="tool-logo" src="https://cdn.simpleicons.org/docker/c7ff5e" alt="">Docker</span>
-<span class="tool"><img class="tool-logo" src="https://cdn.simpleicons.org/postman/c7ff5e" alt="">Postman</span>
+<span class="tool"><img class="tool-logo" src="https://cdn.simpleicons.org/github/a5b4fc" alt="">GitHub</span>
+<span class="tool"><img class="tool-logo" src="https://cdn.simpleicons.org/docker/a5b4fc" alt="">Docker</span>
+<span class="tool"><img class="tool-logo" src="https://cdn.simpleicons.org/postman/a5b4fc" alt="">Postman</span>
 </div>
 </article>
 </div>

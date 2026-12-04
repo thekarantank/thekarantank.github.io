@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="../../assets/css/field-notes.css">
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
-<header><div class="shell nav"><a class="brand" href="../../">KARAN TANK<span>.</span></a><nav aria-label="Primary"><a href="../../#work">Selected work</a></nav></div></header>
+<header><div class="shell nav"><a class="brand" href="../../index.html">KARAN TANK<span>.</span></a><nav aria-label="Primary"><a href="../../index.html#work">Selected work</a></nav></div></header>
 <main id="main">
 <section class="article-hero"><div class="shell">
 <p class="mono eyebrow">LocalSecAI / Field note</p>
@@ -19,17 +19,39 @@
 </div></section>
 <section class="paper article-body">
 <article class="shell prose">
-<p>I started building LocalSecAI on my M2 MacBook to learn how a local AI assistant works beyond the chat window. The first version had a simple job: search a small set of security notes, answer from what it found, and point me to the source.</p>
+<h2>Why I built it</h2>
+<p>In a security investigation, an answer needs a source someone else can check. If I ask how an incident should be classified, I want to see the policy passage that supports the answer. I built LocalSecAI on my M2 MacBook to find out what it takes for a local assistant to do that reliably.</p>
+<p>Starting with a small set of security notes gave me a collection I could check by hand. I could write questions with known answers, identify the passages I expected the assistant to find, and see where a wrong answer came from. Running it locally also let me see how much work my laptop could handle as the index grew.</p>
+<h2>What I built</h2>
+<p>I split the notes into searchable passages. I combined keyword search, which is useful for exact terms such as policy names, with semantic search, which helps when a question uses different wording from the source. A reranker then sorted the candidate passages before the model received them.</p>
+<p>I treated search and answer generation as separate stages. For a given question, I wanted to know which passages were found, which were passed to the model, and whether the answer pointed back to the right evidence.</p>
 <h2>Where it broke</h2>
 <p>One test asked for the severity levels in a sample incident policy. The search step found the right document and ranked it first. Then the reranker, which was supposed to improve the results, threw it out. Once I got the right document back into the answer, I hit a separate problem: the model could give a correct answer without citing its source.</p>
-<p>In a security investigation, I need to show what I’m basing a finding on. I wanted the same from the assistant.</p>
+<p>Those two failures called for different fixes. The first was a ranking decision. The second was a problem with how the answer was produced and checked.</p>
 <h2>What I changed</h2>
 <p>I tested search and answer generation separately. For search, I added a fallback for cases where both search methods ranked the same document first, but the reranker rejected it. For answers, I used structured output so the app could check that references pointed to passages it had retrieved. A valid reference alone doesn’t prove the passage supports the answer, so I evaluated answer accuracy separately.</p>
-<p>I also tested questions the notes couldn’t answer. The assistant had to say it didn’t have enough evidence.</p>
-<aside class="result"><strong>7 of 7 questions passed</strong><br>Initial regression benchmark, not a measure of performance across all security topics.</aside>
+<p>I also tested questions the notes couldn’t answer. For those, saying there wasn’t enough evidence was the expected result. That gave me three things to check in a run: whether the assistant found the right passage, whether it used the passage correctly, and whether it could recognize when the collection didn’t cover the question.</p>
+<p>I started with seven questions as a quick regression check. A follow-up run used 17 questions against a more varied collection. I scored answerable questions and questions without supporting evidence separately.</p>
+<aside class="result" aria-label="Follow-up answer evaluation">
+  <strong>17-question evaluation</strong>
+  <ul>
+    <li>8 of 8 answerable questions got the correct answer with the correct source cited.</li>
+    <li>9 of 9 questions without supporting evidence received an appropriate abstention.</li>
+  </ul>
+</aside>
+<h2>What changed as the index grew</h2>
+<p>Once I could check the answers and citations, I wanted to see how search behaved with a larger collection. I indexed 1,100 passages in Qdrant and ran 30 hybrid retrieval requests with a cold keyword cache and another 30 with a warm cache. I checked that the rankings matched across both runs before comparing latency.</p>
+<aside class="result" aria-label="Hybrid retrieval benchmark">
+  <strong>Median retrieval time</strong>
+  <ul>
+    <li>Cold keyword cache: 129 ms</li>
+    <li>Warm keyword cache: 24 ms</li>
+  </ul>
+</aside>
+<p>That benchmark times retrieval. Generating the answer is a separate step.</p>
 <h2>What I’d test next</h2>
-<p>I want to see whether the results hold once the collection includes more documents that overlap or disagree.</p>
-<a class="button" href="../../#work">Back to selected work</a>
+<p>I’d build a larger set of questions and keep it separate from the examples I use to tune the system. It would include paraphrased questions, questions that need evidence from several documents, questions with missing evidence, and cases where two versions of a policy conflict. I’d report source retrieval, answer correctness, citation correctness, and appropriate abstention separately so I can see where failures occur.</p>
+<a class="button" href="../../index.html#work">Back to selected work</a>
 </article></section></main>
 <footer><div class="shell"><p class="mono">Karan Tank / Security field notes</p></div></footer>
 </body></html>
