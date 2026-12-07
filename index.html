@@ -38,16 +38,16 @@
   <div class="section-head"><div><p class="mono eyebrow">Selected field notes</p><h2>Selected work</h2></div><p>What I tested, what broke, and what I changed.</p></div>
   <article class="feature">
     <div class="feature-copy">
-      <p class="mono accent">Featured project / Local AI</p>
+      <p class="mono accent">Featured project / Offensive security</p>
       <h3>LocalSecAI</h3>
-      <p>I built a local assistant to answer from security notes. One test exposed two different problems: it could throw away the right source, then give a plausible answer without a citation.</p>
+      <p>I’m building a local security research platform with a read-only agent for offensive security research, assessment review, and threat intelligence. It searches a curated knowledge base, can look up public sources on request, and shows the evidence behind its answers.</p>
       <a class="button" href="projects/localsecai/index.html">Read the case study</a>
     </div>
     <figure class="evidence">
       <figcaption class="mono">Citation test / Illustrated</figcaption>
       <div class="evidence-row"><span class="evidence-label">Before</span><div><strong>Correct source dropped</strong><small>Search found it. The reranker rejected it.</small></div></div>
       <div class="evidence-row"><span class="evidence-label">After</span><div><strong>Answer includes a source</strong><small>The pipeline keeps the evidence and checks the reference.</small></div></div>
-      <p>Follow-up test: 8 supported answers cited the right source, and the assistant declined all 9 questions without supporting evidence.</p>
+      <p>Latest model evaluation: Qwen3 8B passed 48 of 48 questions, including 12 cited knowledge answers and four abstentions.</p>
     </figure>
   </article>
   <div class="case-grid">
@@ -204,7 +204,7 @@
 </i>
 <span class="mono">Building</span>
 <h3>LocalSecAI</h3>
-<p>A local assistant that answers from security notes and points to its sources.</p>
+<p>A local workspace for offensive security research, reviewing assessment evidence, and tracking public vulnerability intelligence.</p>
 </article>
 <article class="now-card">
 <i>
