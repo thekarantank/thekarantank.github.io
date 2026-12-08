@@ -38,16 +38,16 @@
   <div class="section-head"><div><p class="mono eyebrow">Selected field notes</p><h2>Selected work</h2></div><p>What I tested, what broke, and what I changed.</p></div>
   <article class="feature">
     <div class="feature-copy">
-      <p class="mono accent">Featured project / Offensive security</p>
+      <p class="mono accent">Offensive security &amp; adversarial AI research</p>
       <h3>LocalSecAI</h3>
-      <p>I’m building a local security research platform with a read-only agent for offensive security research, assessment review, and threat intelligence. It searches a curated knowledge base, can look up public sources on request, and shows the evidence behind its answers.</p>
+      <p>I built LocalSecAI to study how scripted clients respond to controlled delays and synthetic decoys. In an isolated Kali lab, mitmproxy records request timing and route patterns against OWASP Juice Shop. A Python analyzer turns each capture into a Markdown report.</p>
       <a class="button" href="projects/localsecai/index.html">Read the case study</a>
     </div>
     <figure class="evidence">
-      <figcaption class="mono">Citation test / Illustrated</figcaption>
-      <div class="evidence-row"><span class="evidence-label">Before</span><div><strong>Correct source dropped</strong><small>Search found it. The reranker rejected it.</small></div></div>
-      <div class="evidence-row"><span class="evidence-label">After</span><div><strong>Answer includes a source</strong><small>The pipeline keeps the evidence and checks the reference.</small></div></div>
-      <p>Latest model evaluation: Qwen3 8B passed 48 of 48 questions, including 12 cited knowledge answers and four abstentions.</p>
+      <figcaption class="mono">Verified GET-only mock run</figcaption>
+      <div class="evidence-row"><span class="evidence-label">Traffic</span><div><strong>29 of 29 requests returned HTTP 200</strong><small>The analyzer skipped zero malformed rows.</small></div></div>
+      <div class="evidence-row"><span class="evidence-label">Timing</span><div><strong>1.163 ms median · 256.096 ms p95</strong><small>The p95 includes intentional tarpit delays.</small></div></div>
+      <p>Small mixed-mode capture across all four proxy modes.</p>
     </figure>
   </article>
   <div class="case-grid">
@@ -204,7 +204,7 @@
 </i>
 <span class="mono">Building</span>
 <h3>LocalSecAI</h3>
-<p>A local workspace for offensive security research, reviewing assessment evidence, and tracking public vulnerability intelligence.</p>
+<p>I’m expanding the mock traffic scenarios so I can measure each proxy mode independently.</p>
 </article>
 <article class="now-card">
 <i>

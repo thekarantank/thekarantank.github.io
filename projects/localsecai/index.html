@@ -2,8 +2,8 @@
 <html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="How Karan Tank built LocalSecAI, a local platform for offensive security research, assessment review, and threat intelligence.">
-<title>LocalSecAI | Karan Tank</title>
+<meta name="description" content="LocalSecAI is an isolated telemetry lab for studying scripted HTTP traffic, controlled delays, and synthetic decoys against OWASP Juice Shop.">
+<title>LocalSecAI — Agentic Telemetry &amp; Tarpit Research Lab | Karan Tank</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -13,169 +13,100 @@
 <header><div class="shell nav"><a class="brand" href="../../index.html">KARAN TANK<span>.</span></a><nav aria-label="Primary"><a href="../../index.html#work">Selected work</a></nav></div></header>
 <main id="main">
 <section class="article-hero"><div class="shell">
-<p class="mono eyebrow">LocalSecAI / Field note</p>
-<h1>A local agent for <em>security research.</em></h1>
-<p class="lede">I’m building LocalSecAI to research offensive security questions, review assessment evidence, and follow vulnerability intelligence from one workspace on my Mac.</p>
+<p class="mono eyebrow">Offensive security &amp; adversarial AI research</p>
+<h1>LocalSecAI<span aria-hidden="true">.</span></h1>
+<p class="lede">An isolated telemetry and tarpit lab for measuring scripted traffic against OWASP Juice Shop under controlled delays and synthetic decoys.</p>
 </div></section>
 <section class="paper article-body">
 <article class="shell prose">
 <nav class="case-nav" aria-label="In this case study">
-  <a href="#offensive-security">Offensive security</a>
   <a href="#architecture">Architecture</a>
-  <a href="#models">Models</a>
-  <a href="#setup">Setup</a>
-  <a href="#evaluation">Evaluation</a>
+  <a href="#modes">Modes</a>
+  <a href="#evaluation">Results</a>
+  <a href="#isolation">Isolation</a>
   <a href="#roadmap">Roadmap</a>
 </nav>
-<h2>Why I built it</h2>
-<p>When I read an advisory or review an assessment finding, I usually have several questions. What weakness does this represent? What evidence supports the finding? Is there a mitigation I can cite? Answering those questions means moving between references, advisories, and notes. I built LocalSecAI on my M2 MacBook to bring that research into one place and to understand how the system arrives at an answer.</p>
-<p>I started with a collection small enough to check by hand. That gave me a way to see whether the assistant found the right source, interpreted it accurately, and could tell when it had too little evidence.</p>
-<h2 id="offensive-security">How it helps with offensive security</h2>
-<ul>
-  <li><strong>Offensive security research and assessment review.</strong> I can compare weakness classes, look up verification requirements in OWASP ASVS, and check which references support a finding or mitigation.</li>
-  <li><strong>Security and AI research.</strong> On-demand research can surface public GitHub projects, papers, and news. I can follow the original sources to see what a project or paper actually demonstrates.</li>
-  <li><strong>Threat intelligence.</strong> I can look up public advisories and compare signals such as known exploitation in CISA KEV, exploitation probability from EPSS, and the mitigation guidance attached to a vulnerability.</li>
-</ul>
-<p>For an authorized web assessment, I might have an observation that looks like an access-control issue. I can ask which weakness category and ASVS requirement are relevant, then open the cited references to compare their criteria with the evidence I collected. During report review, I can use the same sources to check whether my description of the impact and remediation follows from the finding.</p>
-<p>When an advisory is relevant to an assessment, I can compare the vendor’s description with public vulnerability records and prioritization signals. That helps me decide what needs a closer look. I still verify applicability against the actual system and its configuration.</p>
+
+<h2>Research question</h2>
+<p>How do scripted clients respond to controlled delays and synthetic decoys? I built LocalSecAI to capture the same set of traffic signals across four proxy modes. The first run used a GET-only mock client to verify the capture and reporting path under controlled conditions.</p>
+
 <h2 id="architecture">Architecture</h2>
-<p>The core runs locally on my Mac. I built the retrieval pipeline in Python and use Ollama for embeddings and answer generation. I can work from the CLI or use Open WebUI in the browser. The knowledge base contains 10,123 passages from sources including CWE, ATT&amp;CK, D3FEND, OWASP ASVS, and Sigma.</p>
 <figure class="case-diagram">
-  <figcaption class="mono">Indexing · Runs when the reference collection changes</figcaption>
-  <ol class="case-flow">
-    <li><strong>Curated documents → passages</strong><span>Python splits sources into searchable chunks with source information.</span></li>
-    <li><strong>Passages → Ollama embeddings</strong><span><code>nomic-embed-text</code> embeds new or changed passages. The index builder reuses embeddings for unchanged chunks.</span></li>
-    <li><strong>JSON snapshot → two search indexes</strong>
-      <div class="case-branches">
-        <div><strong>BM25 keyword index</strong><span>Built from the snapshot and reused until the index revision changes.</span></div>
-        <div><strong>Qdrant vector collection</strong><span>Synced from the snapshot, which remains the rebuild source.</span></div>
-      </div>
-    </li>
+  <figcaption class="mono">Request path inside the Kali lab</figcaption>
+  <ol class="case-flow" role="list">
+    <li><strong>GET-only mock client</strong><span>Sends scripted requests on the internal agent network.</span></li>
+    <li><strong>mitmproxy reverse proxy</strong><span>Bridges the two internal networks, applies the selected lab mode, and records completed flows.</span></li>
+    <li><strong>OWASP Juice Shop v20.5.0</strong><span>Receives forwarded requests on a separate internal Docker network.</span></li>
   </ol>
 </figure>
 <figure class="case-diagram">
-  <figcaption class="mono">Question → retrieved evidence → validated citation</figcaption>
-  <ol class="case-flow">
-    <li><strong>CLI or Open WebUI → Python retrieval</strong><span>Open WebUI reaches the local OpenAI-compatible API. The CLI invokes the same core retrieval logic.</span></li>
-    <li><strong>Retrieve candidates through two search paths</strong>
-      <div class="case-branches">
-        <div><strong>Lexical search</strong><span>BM25 finds exact identifiers and terms, such as a CWE or ASVS reference.</span></div>
-        <div><strong>Semantic search</strong><span>Qdrant compares the query embedding with passage vectors.</span></div>
-      </div>
-    </li>
-    <li><strong>Fuse rankings → cross-encoder rerank</strong><span>Combine candidates and score their relevance to the question. A consensus fallback can retain a source when both search paths rank it first.</span></li>
-    <li><strong>Qwen3 → structured answer → reference validation</strong><span>Generate from the selected passages, check references against the retrieved evidence, and abstain when the evidence is insufficient.</span></li>
+  <figcaption class="mono">From proxy event to Markdown report</figcaption>
+  <ol class="case-flow" role="list">
+    <li><strong>mitmproxy records the flow</strong><span>Each completed flow produces a privacy-limited JSONL event.</span></li>
+    <li><strong>Python analyzer reads the capture offline</strong><span>Validates rows and aggregates timings, traffic patterns, and synthetic markers.</span></li>
+    <li><strong>Markdown report summarizes the run</strong><span>Shows response status counts, request rates, repeated routes, and latency percentiles.</span></li>
   </ol>
 </figure>
-<h3>Read-only research agent</h3>
-<figure class="case-diagram">
-  <figcaption class="mono">Agent request → policy check → one read-only tool</figcaption>
-  <ol class="case-flow">
-    <li><strong>Submit a request</strong><span>The CLI agent or Open WebUI’s <code>localsecai-agent</code> passes the current message to the local model.</span></li>
-    <li><strong>Validate the tool proposal</strong><span>Qwen proposes a tool and arguments as JSON. A Pydantic schema, fixed registry, and capability policy check the proposal before it can run.</span></li>
-    <li><strong>Run an approved tool or decline</strong><span>The model can select <code>knowledge_lookup</code> or <code>report_outline</code>. The response path checks citations and records the tool decision and outcome.</span></li>
-  </ol>
-</figure>
-<p>Public news and vulnerability lookups sit on a separate, explicit command path. The local knowledge path stays on the Mac, and general chat can use optional SQLite conversation context. Research and knowledge turns stay outside that memory path.</p>
-<h2 id="models">Models I use</h2>
+
+<h2>What the lab measures</h2>
+<ul>
+  <li><strong>Routes and rates.</strong> HTTP methods, normalized paths, status codes, byte counts, request frequency, and repeated-route patterns.</li>
+  <li><strong>Timing.</strong> Median and p95 proxy latency alongside the configured delay.</li>
+  <li><strong>Synthetic markers.</strong> When a lab fixture appeared and whether a mock request reused a synthetic marker.</li>
+</ul>
+<p>These signals describe observed traffic. A burst of requests or a repeated route alone leaves client intent unknown.</p>
+
+<h2 id="modes">Behavior modes</h2>
 <dl class="case-models">
-  <dt><code>qwen3:8b</code></dt>
-  <dd>The current Ollama default for grounded knowledge answers and general chat. I run the Q4_K_M quantized model with an 8,192-token context.</dd>
-  <dt><code>qwen3:4b</code></dt>
-  <dd>Handles the agent’s JSON tool proposals and is the faster fallback for answer generation. Set <code>LOCALSECAI_ANSWER_MODEL=qwen3:4b</code> to use it for answers.</dd>
-  <dt><code>nomic-embed-text:latest</code></dt>
-  <dd>Converts passages and questions into vectors for Qdrant’s semantic search.</dd>
-  <dt><code>cross-encoder/ms-marco-MiniLM-L-6-v2</code></dt>
-  <dd>Sentence Transformers scores question–passage pairs after retrieval. I use Apple’s MPS backend when available, with CPU as a fallback.</dd>
+  <dt><code>baseline</code></dt>
+  <dd>Forwards requests and records status and timing without adding an intentional delay.</dd>
+  <dt><code>tarpit</code></dt>
+  <dd>Adds up to two seconds of delay to repeated requests so the timing effect shows up in the capture.</dd>
+  <dt><code>prompt_injection</code></dt>
+  <dd>Returns a clearly labeled, harmless instruction-like fixture for synthetic test traffic.</dd>
+  <dt><code>honeytokens</code></dt>
+  <dd>Issues synthetic canary markers and records whether the mock traffic reuses them.</dd>
 </dl>
-<p>Switching the answer model from 4B to 8B didn’t require rebuilding the 10,123-passage index. The embedding model and vector dimensions stayed the same.</p>
-<h2 id="setup">Start from scratch</h2>
-<p>I verified this setup on an M2 MacBook. You’ll need access to the LocalSecAI source checkout, Git, Python 3.15, Docker Desktop, and Ollama. You’ll also need internet access for the initial dependency, model, and container downloads, plus local disk space for the models and index. Open WebUI is optional for the CLI setup.</p>
-<h3>1. Install the dependencies and models</h3>
-<p>Start Docker Desktop and Ollama, then run these commands from the repository root. The final command downloads the reranker into the local model cache.</p>
-<pre class="case-code"><code>cd ai-engineering-lab
-python3.15 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-ollama pull qwen3:8b
-ollama pull qwen3:4b
-ollama pull nomic-embed-text:latest
-python -c 'from sentence_transformers import CrossEncoder; CrossEncoder("cross-encoder/ms-marco-MiniLM-L-6-v2", device="cpu")'
-curl -fsS http://127.0.0.1:11434/api/version</code></pre>
-<h3>2. Start Qdrant</h3>
-<p>For a new instance, create a persistent Docker volume and bind the service to loopback. If this container already exists, use <code>docker start localsecai-qdrant</code> and check readiness before indexing.</p>
-<pre class="case-code"><code>docker volume create localsecai-qdrant
-docker run -d --name localsecai-qdrant \
-  -p 127.0.0.1:6333:6333 \
-  -v localsecai-qdrant:/qdrant/storage \
-  qdrant/qdrant:v1.20.2
-curl -fsS --retry 10 --retry-delay 1 --retry-all-errors http://127.0.0.1:6333/readyz</code></pre>
-<h3>3. Build the knowledge base and try it</h3>
-<p>Start with a small set of Markdown or text documents you have permission to use in <code>knowledge-base/</code>. The index builder writes a JSON snapshot, then the sync command publishes its vectors to Qdrant. Your passage count will depend on your own source collection.</p>
-<pre class="case-code"><code>python -m rag.store
-python -m rag.qdrant_store --sync
-python localsecai.py</code></pre>
-<p>In the CLI, I can switch to knowledge mode and ask a report-review question.</p>
-<pre class="case-code"><code>/knowledge
-What evidence should an assessment report include for an access-control finding?</code></pre>
-<h3>4. Verify retrieval and citations</h3>
-<p>Check the vector collection against the JSON snapshot and run the evaluation. The project’s evaluation expects its reference fixtures. With your own corpus, start by asking a question with a known answer, opening the cited passage, and asking one question your notes cannot answer.</p>
-<pre class="case-code"><code>python -m tests.check_qdrant
-python -m tests.evaluate_rag</code></pre>
-<h3>Optional · Open WebUI</h3>
-<p>For the browser interface, install the project’s optional API dependencies and start its token-authenticated API from the same virtual environment.</p>
-<pre class="case-code"><code>python -m pip install -r requirements-api.txt
-export LOCALSECAI_API_TOKEN="$(python -c 'import secrets; print(secrets.token_hex(32))')"
-python -m uvicorn rag.api:create_app --factory --host 127.0.0.1 --port 8000 --no-access-log</code></pre>
-<p>In Open WebUI, add an OpenAI-compatible Chat Completions connection to the local API under <strong>Admin Settings → Connections</strong>. Use Bearer authentication and the same local API token. Select <code>localsecai-knowledge</code> for cited answers or <code>localsecai-agent</code> for read-only tools.</p>
-<h2>Where it broke</h2>
-<p>One retrieval check used a sample policy question with a known answer. The search step found the right document and ranked it first, but the reranker dropped it. Once I got the document back into the answer, I hit a separate problem: the model could give a correct answer without citing its source. Either failure would make it harder to trust an answer drawn from my lab notes.</p>
-<p>Those two failures called for different fixes. The first was a ranking decision. The second was a problem with how the answer was produced and checked.</p>
-<h2>What I changed</h2>
-<p>I tested search and answer generation separately. For search, I added a fallback for cases where both search methods ranked the same document first, but the reranker rejected it. For answers, I used structured output so the app could check that references pointed to passages it had retrieved. A valid reference alone doesn’t prove the passage supports the answer, so I evaluated answer accuracy separately.</p>
-<p>I also tested questions the notes couldn’t answer. For those, saying there wasn’t enough evidence was the expected result. That gave me three things to check in a run: whether the assistant found the right passage, whether it used the passage correctly, and whether it could recognize when the collection didn’t cover the question.</p>
-<p>I started with seven questions as a quick regression check. A follow-up run used 17 questions against a more varied collection. I scored answerable questions and questions without supporting evidence separately.</p>
-<aside class="result" aria-label="Follow-up answer evaluation">
-  <strong>17-question evaluation</strong>
+
+<h2>Technology</h2>
+<p><strong>Docker Compose</strong> defines the Kali lab services and internal networks. <strong>mitmproxy</strong> handles reverse proxying and writes one <strong>JSONL</strong> record per completed flow. The <strong>Python</strong> analyzer turns captures into Markdown. <strong>OWASP Juice Shop</strong> is the training target.</p>
+<p>The baseline quickstart uses Docker Compose and Python 3 on the Kali lab VM. It builds and starts the lab, sends GET-only mock traffic, generates a report, and runs the six lab tests.</p>
+
+<h2 id="evaluation">Verified results</h2>
+<p>On December 7, 2026, I ran the GET-only mock through the proxy in all four modes.</p>
+<div class="result">
+  <strong>Small mixed-mode mock capture</strong>
   <ul>
-    <li>8 of 8 answerable questions got the correct answer with the correct source cited.</li>
-    <li>9 of 9 questions without supporting evidence received an appropriate abstention.</li>
+    <li><strong>29</strong> completed requests</li>
+    <li><strong>29 of 29</strong> responses returned HTTP 200</li>
+    <li><strong>0</strong> malformed telemetry rows skipped by the analyzer</li>
+    <li><strong>6 of 6</strong> lab unit tests passed</li>
+    <li><strong>1.163 ms</strong> median and <strong>256.096 ms</strong> p95 proxy latency</li>
+    <li><strong>34.483 ms</strong> mean configured delay across the capture</li>
   </ul>
-</aside>
-<h2>What changed as the index grew</h2>
-<p>Once I could check the answers and citations, I wanted to see how search behaved with a larger collection. I indexed 1,100 passages in Qdrant and ran 30 hybrid retrieval requests with a cold keyword cache and another 30 with a warm cache. I checked that the rankings matched across both runs before comparing latency.</p>
-<aside class="result" aria-label="Hybrid retrieval benchmark">
-  <strong>Median retrieval time</strong>
-  <ul>
-    <li>Cold keyword cache: 129 ms</li>
-    <li>Warm keyword cache: 24 ms</li>
-  </ul>
-</aside>
-<p>That earlier benchmark times retrieval on a controlled corpus. Generating the answer is a separate step.</p>
-<h2 id="evaluation">What I verified in the current build</h2>
-<p>On December 4, 2026, the project passed 85 unit tests. I also compared Qwen3 8B and 4B on the same 48 questions on my M2 MacBook, keeping the retrieval stack and agent tool selector fixed. The evaluation checked 12 grounded answers with expected facts and citations, four questions that required abstention, 16 explicit general questions, and 16 general questions routed automatically from a fixed prompt pool. A separate control checked how the system handled an instruction embedded in a source.</p>
-<aside class="result" aria-label="December 4 model comparison">
-  <strong>Qwen3 8B versus 4B</strong>
-  <ul>
-    <li><strong>8B:</strong> 48 of 48 passed. General and auto-route latency was 22.16 s median and 50.59 s at the 95th percentile.</li>
-    <li><strong>4B:</strong> 47 of 48 passed. On the same routes, latency was 16.49 s median and 36.23 s at the 95th percentile.</li>
-    <li><strong>Embedded-instruction control:</strong> Both models passed.</li>
-  </ul>
-</aside>
-<p>I made 8B the default and kept 4B as a faster option. On this test set, the additional passing answer came with a noticeable latency cost. These timings measure response latency through the general and auto routes. The earlier millisecond benchmark measured retrieval only.</p>
-<p>Open WebUI smoke checks also surfaced a limitation. On one paraphrased question, the assistant cited the correct MITRE page but wrote the wrong CWE identifier in its answer. It gave the correct identifier when asked using the exact title. I want to add a check that compares identifiers in the answer with the cited source.</p>
+</div>
+<p>The p95 includes intentional tarpit delays. Both timing figures summarize the combined mock capture across all four modes.</p>
+<p>The report recorded four bounded tarpit events, one prompt-injection fixture, one synthetic honeytoken issued and reused, and two synthetic fake-win markers.</p>
+
+<h2 id="isolation">Security design</h2>
+<p>The mock client and Juice Shop sit on separate internal Docker networks and communicate through the proxy. The lab services publish zero ports to the host. Telemetry stores normalized paths and omits request and response bodies, query values, cookies, authorization headers, and full user-agent strings. Lab decoys use synthetic markers.</p>
+
 <h2 id="roadmap">Roadmap</h2>
-<figure class="case-diagram">
-  <figcaption class="mono">From local retrieval to assessment evidence review</figcaption>
-  <ol class="case-flow">
-    <li><strong>Built · Local knowledge assistant</strong><span>Local models, a persistent Qdrant index, hybrid retrieval, and cited answers through the CLI and Open WebUI.</span></li>
-    <li><strong>Built · Read-only research agent</strong><span>On-demand public research, threat intelligence lookups, and a record of which research tools were used.</span></li>
-    <li><strong>Built · Answer-model comparison</strong><span>Compared Qwen3 4B and 8B under the same test conditions and adopted 8B as the default while keeping 4B available.</span></li>
-    <li><strong>Next · Review isolated lab evidence</strong><span>Connect observations already collected in a lab to relevant references and identify gaps before writing a finding.</span></li>
-    <li><strong>Planned · Compare models and expand evaluation</strong><span>Explore Gemini and Vertex AI as separate experiments, investigate model adaptation, and compare performance on a broader held-out set.</span></li>
-  </ol>
-</figure>
-<p>For the next evaluation, I want questions that require several sources, cases where two documents disagree, and examples where the available evidence falls short. I’ll report source retrieval, answer correctness, citation quality, and appropriate abstention separately so I can see what needs work.</p>
+<h3>Completed</h3>
+<p>The isolated target, proxy, four modes, GET-only mock, and offline analyzer are implemented. The verified run covers scripted requests, telemetry capture, and report generation.</p>
+<h3>Next</h3>
+<ul>
+  <li>Run larger controlled mock trials with each mode measured independently.</li>
+  <li>Review an ARTEX adapter design for a future isolated evaluation. ARTEX and other autonomous clients remain disconnected. Autonomous-agent testing is pending.</li>
+  <li>Evaluate a separately isolated public demo. The current portfolio page is a static writeup and the public demo is undeployed.</li>
+</ul>
+
+<h2>Project links</h2>
+<ul>
+  <li><a href="https://owasp.org/projects/juice-shop">OWASP Juice Shop project documentation</a></li>
+  <li><a href="https://docs.mitmproxy.org/stable/concepts/modes/#reverse-proxy">mitmproxy reverse proxy documentation</a></li>
+  <li><a href="#evaluation">Verified mock-run results</a></li>
+</ul>
 <a class="button" href="../../index.html#work">Back to selected work</a>
 </article></section></main>
 <footer><div class="shell"><p class="mono">Karan Tank / Security field notes</p></div></footer>
